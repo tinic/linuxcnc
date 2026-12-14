@@ -1,0 +1,47 @@
+component reversal_ff "Velocity feed-forward that takes up a constant lost motion at each reversal";
+description """
+A stepper drives the screw through a compliant (spring/helical beam) coupler. Against the
+table's friction the coupler winds up one way while the axis moves one way, and the motor must
+first wind it the other way when the axis reverses: a lost motion of a roughly constant size
+between the step count and the table, which the position loop on the glass scale would only
+take up slowly, as a following error after every reversal.
+
+This component adds that lost motion to the stepper's velocity command when the commanded
+direction changes, at `rate`, ahead of the loop: base (the PID output) passes through and the
+take-up is added to it. The scale loop still closes on the table position, so an `amount` that
+is a little off costs only a small error that the PID removes, and `amount` = 0 makes the
+component a plain pass-through.
+
+offset swings between -amount/2 and +amount/2: + while the joint last moved in the + direction.
+""";
+pin in float base "Velocity command from the PID (pid.N.output)";
+pin in float vel "Commanded joint velocity, for the direction (joint.N.vel-cmd)";
+pin in float amount = 0.0 "Lost motion to take up at a reversal, machine units";
+pin in float rate = 5.0 "Speed of the take-up, machine units per second";
+pin in float threshold = 0.000001 "Velocity below which the direction is not changed";
+pin out float out "base plus the take-up velocity, for stepgen velocity-cmd";
+pin out float offset "Take-up applied so far, machine units";
+variable double target = 0.0;
+function _;
+license "GPL";
+author "tinic";
+;;
+FUNCTION(_) {
+    double half = amount * 0.5;
+    if (vel > threshold)
+        target = half;
+    else if (vel < -threshold)
+        target = -half;
+    else if (target > half)
+        target = half;
+    else if (target < -half)
+        target = -half;
+    double step = rate * fperiod;
+    double d = target - offset;
+    if (d > step)
+        d = step;
+    else if (d < -step)
+        d = -step;
+    offset += d;
+    out = base + d / fperiod;
+}
