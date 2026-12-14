@@ -24,10 +24,11 @@ setp rp2040-encoder.0.scale-1  0.005
 setp rp2040-encoder.0.scale-2  0.005
 
 # rp2040_encoder v3.0.0: the old global -1 position multiplier is now a per-axis
-# sign pin (default +1). -1 keeps the axis directions this config was tuned with.
-setp rp2040-encoder.0.sign-0  1   # new encoder board (2026-12-13) counts X the other way
-setp rp2040-encoder.0.sign-1 -1
-setp rp2040-encoder.0.sign-2  1   # new encoder board (2026-12-13) counts Z the other way
+# sign pin (default +1). The replacement encoder board installed 2026-12-13 counts
+# every axis the other way from the old one, so all three are +1 now (they were -1).
+setp rp2040-encoder.0.sign-0 1
+setp rp2040-encoder.0.sign-1 1
+setp rp2040-encoder.0.sign-2 1
 
 # Reference (R) pulse inputs: GP26=X, GP27=Y, GP28=Z, active-high.
 # Monitor with: halcmd show pin rp2040-encoder.0.ref
