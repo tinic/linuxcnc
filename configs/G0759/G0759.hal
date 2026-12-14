@@ -83,7 +83,12 @@ setp   pid.x.FF2       [JOINT_0]FF2
 setp   pid.x.deadband  [JOINT_0]DEADBAND
 setp   pid.x.maxoutput [JOINT_0]MAX_OUTPUT
 setp   pid.x.error-previous-target true
-setp   pid.x.maxerror .0005
+# The PID corrects at most P * (maxerror - deadband) = 100 * 0.007 = 0.7 mm/s: enough to take up
+# the screw slack (about 0.2 mm on Y, 0.1-0.3 mm on Z) within the move, little enough not to
+# hunt. Tested 2026-12-13: 0.0005/0 left 0.125 mm on Y 1.5 s after a reversal; 0.020/0 hunted;
+# 0.015/0.004 overshot on Z. The deadband ([JOINT_n] DEADBAND 0.003, 0.6 counts) keeps it off
+# single counts.
+setp   pid.x.maxerror 0.010
 
 net x-index-enable  <=> pid.x.index-enable
 net x-enable        =>  pid.x.enable
@@ -133,7 +138,7 @@ setp   pid.y.FF2       [JOINT_1]FF2
 setp   pid.y.deadband  [JOINT_1]DEADBAND
 setp   pid.y.maxoutput [JOINT_1]MAX_OUTPUT
 setp   pid.y.error-previous-target true
-setp   pid.y.maxerror .0005
+setp   pid.y.maxerror 0.010
 
 net y-index-enable  <=> pid.y.index-enable
 net y-enable        =>  pid.y.enable
@@ -183,7 +188,7 @@ setp   pid.z.FF2       [JOINT_2]FF2
 setp   pid.z.deadband  [JOINT_2]DEADBAND
 setp   pid.z.maxoutput [JOINT_2]MAX_OUTPUT
 setp   pid.z.error-previous-target true
-setp   pid.z.maxerror .0005
+setp   pid.z.maxerror 0.010
 
 net z-index-enable  <=> pid.z.index-enable
 net z-enable        =>  pid.z.enable
