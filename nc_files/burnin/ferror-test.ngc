@@ -1,0 +1,45 @@
+%
+(Following-error test: per axis two steps one way and two back at rapid, then the same at F300.)
+(Holds of 3 s between moves. Starts and ends at X0 Y0 Z150; within +-50 mm of that. Spindle off.)
+G21 G90 G94
+M5 M9
+G53 G0 X0 Y0 Z150
+G4 P3
+G53 G0 Y25
+G4 P3
+G53 G0 Y50
+G4 P3
+G53 G0 Y25
+G4 P3
+G53 G0 Y0
+G4 P3
+G53 G1 Y10 F300
+G4 P3
+G53 G1 Y0
+G4 P3
+G53 G0 X25
+G4 P3
+G53 G0 X50
+G4 P3
+G53 G0 X25
+G4 P3
+G53 G0 X0
+G4 P3
+G53 G1 X10 F300
+G4 P3
+G53 G1 X0
+G4 P3
+G53 G0 Z125
+G4 P3
+G53 G0 Z100
+G4 P3
+G53 G0 Z125
+G4 P3
+G53 G0 Z150
+G4 P3
+G53 G1 Z140 F300
+G4 P3
+G53 G1 Z150
+G4 P3
+M2
+%
