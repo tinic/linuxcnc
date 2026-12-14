@@ -1,0 +1,60 @@
+%
+(Encoder burn-in for the G0759: crosses every reference mark many times.)
+(All moves are G53 machine coordinates. Marks are at machine X0 Y0 Z0.)
+(Z never goes below machine Z-5. Spindle and coolant stay off.)
+(Run ~/burnin/refmark_burnin_log.py alongside; it records every mark crossing.)
+G21 G90 G94 G17
+M5 M9
+G53 G0 Z150
+#<cycles> = 9
+#<n> = 0
+o100 while [#<n> LT #<cycles>]
+  (1: full-length rapids, one crossing each way per axis)
+  G53 G0 X-210
+  G53 G0 X165
+  G53 G0 X-210
+  G53 G0 Y-30
+  G53 G0 Y95
+  G53 G0 Y-30
+  G53 G0 Z-5
+  G53 G0 Z150
+
+  (2: feed passes at F600, +/-30 mm around each mark)
+  G53 G0 X-30 Y-25 Z30
+  G53 G1 X30 F600
+  G53 G1 X-30
+  G53 G1 Y30
+  G53 G1 Y-25
+  G53 G1 Z-5
+  G53 G1 Z30
+
+  (3: slow crossings at F60 / F30)
+  G53 G0 X-2 Y-2 Z2
+  G53 G1 X2 F60
+  G53 G1 X-2
+  G53 G1 Y2
+  G53 G1 Y-2
+  G53 G1 Z-2 F30
+  G53 G1 Z2
+
+  (4: rapid zigzags away from the marks, many reversals)
+  G53 G0 X20 Y20 Z20
+  #<z> = 0
+  o200 while [#<z> LT 20]
+    G53 G0 X21 Y21 Z21
+    G53 G0 X20 Y20 Z20
+    #<z> = [#<z> + 1]
+  o200 endwhile
+
+  (5: diagonal rapids crossing all three marks at once)
+  G53 G0 X-210 Y-30 Z-5
+  G53 G0 X165 Y95 Z150
+  G53 G0 X-210 Y-30 Z-5
+  G53 G0 Z150
+
+  #<n> = [#<n> + 1]
+o100 endwhile
+G53 G0 Z150
+G53 G0 X0 Y0
+M2
+%
