@@ -27,7 +27,7 @@ setp rp2040-encoder.0.scale-2  0.005
 # sign pin (default +1). -1 keeps the axis directions this config was tuned with.
 setp rp2040-encoder.0.sign-0 -1
 setp rp2040-encoder.0.sign-1 -1
-setp rp2040-encoder.0.sign-2 -1
+setp rp2040-encoder.0.sign-2  1   # new encoder board (2026-12-13) counts Z the other way
 
 # Reference (R) pulse inputs: GP26=X, GP27=Y, GP28=Z, active-high.
 # Monitor with: halcmd show pin rp2040-encoder.0.ref
