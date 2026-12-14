@@ -1,0 +1,25 @@
+%
+(Motor versus scale on Z: reversals at F300 and at rapid. Machine coordinates.)
+(Starts and ends at X0 Y0 Z150; Z within 110..150. Spindle off.)
+G21 G90 G94
+M5 M9
+G53 G0 X0 Y0 Z150
+G4 P2
+G53 G1 Z110 F300
+G4 P2
+G53 G1 Z150
+G4 P2
+G53 G1 Z110
+G4 P2
+G53 G1 Z150
+G4 P2
+G53 G0 Z110
+G4 P2
+G53 G0 Z150
+G4 P2
+G53 G0 Z110
+G4 P2
+G53 G0 Z150
+G4 P2
+M2
+%
